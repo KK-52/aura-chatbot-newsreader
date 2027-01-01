@@ -150,8 +150,9 @@ def generate_answer_with_llm(context: str, query: str) -> str:
                 api_key=groq_key,
                 base_url="https://api.groq.com/openai/v1"
             )
+            groq_model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
             response = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+                model=groq_model,
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt}

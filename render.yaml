@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: aura-chatbot-newsreader
+    runtime: docker
+    plan: free
+    region: oregon
+    envVars:
+      - key: CHROMA_DB_PATH
+        value: /tmp/chroma_db
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
